@@ -60,6 +60,7 @@ help:
     @printf "  %-40s %s\n" "on-demand" "Speak <voice> <text> via the API, auto-starting the server"
     @printf "  %-40s %s\n" "mcp-install" "Install MCP server Node dependencies"
     @printf "  %-40s %s\n" "mcp-start" "Start the Kokoro MCP stdio relay"
+    @printf "  %-40s %s\n" "mcp-stop" "Stop the Kokoro MCP stdio relay"
     @printf "  %-40s %s\n" "mcp-typecheck" "Type-check the Kokoro MCP TypeScript relay"
     @echo ""
     @printf "\033[0;33mCode Quality:\033[0m\n"
@@ -289,6 +290,18 @@ mcp-start:
         exit 1
     fi
     echo ""
+
+# Stop the MCP stdio relay
+mcp-stop:
+    @echo ""
+    @printf "\033[0;34m=== Stopping Kokoro MCP Server ===\033[0m\n"
+    @if pkill -f "mcp/tts-mcp[.]ts"; then \
+        printf "\033[0;32m✓ MCP server stopped\033[0m\n"; \
+    else \
+        printf "\033[0;31m✗ No running MCP server found\033[0m\n"; \
+        exit 1; \
+    fi
+    @echo ""
 
 # Type-check the MCP stdio relay
 mcp-typecheck: mcp-install
